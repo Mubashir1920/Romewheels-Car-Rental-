@@ -12,7 +12,7 @@ require("dotenv").config();
 app.use(express.json());
 app.use(cors(
     {
-        origin: '*'
+        origin: 'https://romewheels.netlify.app'
     }
 ));
 
@@ -419,7 +419,8 @@ app.get('/get-all-booking', authenticatetoken, async (req, res) => {
 })
 
 
-app.listen(8000, console.log("App Started On Port 8000 Successfully!"))
+const PORT = process.env.PORT || 8003;
+app.listen(PORT, () => console.log(`App Started On Port ${PORT} Successfully!`));
 
 
 module.exports = app;
